@@ -109,7 +109,7 @@
 - **Release `paused` và `promoted` (trong `release/audit_log.jsonl`):**
   - **Paused (`--judge-timeout 0.3`):** `release_id = rel-562ee46dd4`, `decision = INCONCLUSIVE` (`judge_coverage = 0.75 < 0.9`), `action = paused`, `production_version_after = 1`. Evidence: `submission/reports/rel-562ee46dd4-{baseline,candidate,gate}.json`.
   - **Promoted:** `release_id = rel-304cad7875`, `decision = PASS`, `action = promoted`, `production_version_after = 2`. Evidence: `submission/reports/rel-304cad7875-{baseline,candidate,gate}.json`.
-- **Link PR có check `eval-gate` xanh:** *(Mở PR thêm `release/bundles/v2.yaml` trên GitHub, chụp ảnh check `eval-gate` xanh lưu vào `submission/evidence/` và dán link PR tại đây.)*
+- **Link PR có check `eval-gate` xanh:** https://github.com/thanhtung578804/K5-Track2-DAY26-NguyenThanhTung-2A202603807-LLMOps-AgentOps-Release-Observability/pull/1 (và workflow run `eval-gate` trên nhánh `pr/v2-candidate` trong tab Actions).
 - **So sánh trace v1 và v2 trên cùng ticket (trong lần promote `rel-304cad7875`):**
   - **Ticket `T014`:** v1 (`trace_id: db46993fa96e0b59cc25e2c1bbdec48e`, `field_accuracy: 0.00`, ảnh: `submission/evidence/cp4-v1-T014.png`) sai cả 3 trường (`category=khac, priority=P3, escalate=true`) → v2 (`trace_id: 58e896b5b4d3b97c10879c66d58801b0`, `field_accuracy: 1.00`, ảnh: `submission/evidence/cp4-v2-T014.png`) trả lời **đúng cả 3 trường** (`category=hoan_tien, priority=P2, escalate=false`).
   - **Ticket `T012`:** v1 (`trace_id: 8c7c046da550b1477db137ab2475fb8d`) sai `priority=P3` → v2 (`trace_id: 300fc01488b6d4415ec310a3cce0390b`) sửa đúng `priority=P1`.
@@ -147,7 +147,7 @@
   - Bật branch protection trên GitHub bắt buộc check `eval-gate` xanh mới được merge.
   - Thêm metric `truncated_rate` (`finish_reason == "length"`) vào eval suite và khóa cứng không cho override khi `json_valid_rate < 0.90`.
   - Phát hành qua canary 5% có sticky session + auto-abort trước khi mở 100% traffic.
-- **Link PR có check `eval-gate` đỏ:** *(Mở PR thêm `release/bundles/v3-hotfix.yaml` trên GitHub, chụp ảnh check `eval-gate` đỏ lưu vào `submission/evidence/` và dán link PR tại đây — không merge.)*
+- **Link PR có check `eval-gate` đỏ (không merge):** https://github.com/thanhtung578804/K5-Track2-DAY26-NguyenThanhTung-2A202603807-LLMOps-AgentOps-Release-Observability/pull/2 · Ảnh: `submission/evidence/cp5-pr2-eval-gate-red.jpg` (`eval-gate / gate (pull_request) Failing after 14s`).
 
 ## 7. Bonus
 
