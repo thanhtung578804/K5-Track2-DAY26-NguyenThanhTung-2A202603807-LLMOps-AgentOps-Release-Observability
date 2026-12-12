@@ -7,20 +7,59 @@
       "bundle_path": "release/bundles/v1.yaml",
       "model": "logix-mini",
       "commit_message": "v1 baseline production",
-      "created_at": "2026-12-12T16:53:18+00:00",
-      "langfuse_version": null
+      "created_at": "2026-12-12T16:35:20+00:00",
+      "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:062386a951702af5",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2 add explicit priority P1/P2/P3 rules, escalate rule, and few-shot example",
+      "created_at": "2026-12-12T16:35:40+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:69e453fd1a57714a",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Giảm chi phí output token theo yêu cầu tài chính",
+      "created_at": "2026-12-12T16:36:44+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
       "label": "production",
       "from": null,
       "to": 1,
-      "at": "2026-12-12T16:53:18+00:00",
+      "at": "2026-12-12T16:35:20+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T16:35:46+00:00",
+      "reason": "release rel-304cad7875: PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T16:36:51+00:00",
+      "reason": "override emergency-promotion-v1: Sales yeu cau phat hanh hotfix giam chi phi token ngay trong dem (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T16:36:57+00:00",
+      "reason": "rollback: Json valid rate tut ve 0% do max_tokens=40 cat cut output (finish_reason=length) (INC-2601)"
     }
   ]
 }
